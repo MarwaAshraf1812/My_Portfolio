@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, ArrowUpRight, Code } from 'lucide-react'
 import { projectsData } from '../data/portfolioData'
 
 const Github = (props) => (
@@ -22,6 +22,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-20 border-t border-slate-100 dark:border-slate-900">
+      {/* Section Header */}
       <div className="mb-12">
         <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-center mb-4 text-slate-900 dark:text-white">
           What I've <span className="text-[#A78BFA]">Built.</span>
@@ -31,22 +32,34 @@ export default function Projects() {
         </p>
       </div>
 
-      {/* Filter Tabs */}
+      {/* Premium Sliding Filter Tabs */}
       <div className="flex flex-wrap justify-center gap-2 mb-12">
-        {['All', 'AI', 'Full-Stack', 'Backend', 'Frontend'].map(filter => (
-          <button
-            key={filter}
-            onClick={() => setProjectFilter(filter)}
-            className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${projectFilter === filter
-                ? 'bg-[#A78BFA] text-[#0D0D0F] shadow-lg shadow-[#A78BFA]/20'
-                : 'bg-slate-100 dark:bg-[#1A1825] text-slate-600 dark:text-[#9CA3AF] hover:bg-slate-200 dark:hover:bg-[#A78BFA]/10 hover:text-slate-900 dark:hover:text-[#F5F3FF]'
+        {['All', 'AI', 'Full-Stack', 'Backend', 'Frontend'].map(filter => {
+          const isActive = projectFilter === filter
+          return (
+            <button
+              key={filter}
+              onClick={() => setProjectFilter(filter)}
+              className={`relative px-5 py-2 rounded-full text-sm font-semibold transition-colors duration-300 cursor-pointer ${
+                isActive 
+                  ? 'text-[#0D0D0F]' 
+                  : 'text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F5F3FF]'
               }`}
-          >
-            {filter}
-          </button>
-        ))}
+            >
+              {isActive && (
+                <motion.div
+                  layoutId="activeFilterBg"
+                  className="absolute inset-0 bg-[#A78BFA] rounded-full shadow-lg shadow-[#A78BFA]/20"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+              )}
+              <span className="relative z-10">{filter}</span>
+            </button>
+          )
+        })}
       </div>
 
+      {/* Projects Grid */}
       <motion.div
         layout
         className={`grid gap-6 w-full ${
@@ -57,72 +70,98 @@ export default function Projects() {
               : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
         }`}
       >
-        <AnimatePresence>
+        <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, idx) => (
-              <motion.div
-                layout
-                key={project.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="group flex flex-col p-4 rounded-xl border border-slate-200/50 dark:border-[#A78BFA]/15 bg-slate-50 dark:bg-[#1A1825] hover:-translate-y-2 hover:border-[#A78BFA]/50 hover:shadow-[0_0_20px_rgba(167,139,250,0.15)] transition-all duration-300 overflow-hidden mx-auto w-full max-w-[380px]"
-              >
-                <div className="w-full h-36 sm:h-40 rounded-lg overflow-hidden mb-3 bg-slate-200 dark:bg-[#13121A] relative border border-slate-200/50 dark:border-slate-800">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0F]/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
-                    <div className="flex space-x-2 w-full justify-end">
-                      <a href={project.github} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-full bg-[#13121A]/80 backdrop-blur-sm border border-[#A78BFA]/30 flex items-center justify-center text-white hover:bg-[#A78BFA] hover:text-[#0D0D0F] transition-all" aria-label="GitHub link">
-                        <Github size={16} />
-                      </a>
-                      <a href={project.demo} className="w-8 h-8 rounded-full bg-[#13121A]/80 backdrop-blur-sm border border-[#A78BFA]/30 flex items-center justify-center text-white hover:bg-[#A78BFA] hover:text-[#0D0D0F] transition-all" aria-label="Demo link">
-                        <ExternalLink size={16} />
-                      </a>
-                    </div>
-                  </div>
+            <motion.div
+              layout
+              key={project.title}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.5, delay: idx * 0.05 }}
+              className="group flex flex-col p-4 rounded-2xl border border-slate-200/50 dark:border-slate-850 bg-white dark:bg-[#13121A]/70 hover:border-[#A78BFA]/40 hover:shadow-[0_0_30px_rgba(167,139,250,0.1)] transition-all duration-300 overflow-hidden mx-auto w-full max-w-[380px] hover:-translate-y-1"
+            >
+              {/* Card Thumbnail / Header */}
+              <div className="w-full h-44 rounded-xl overflow-hidden mb-4 bg-slate-100 dark:bg-[#1A1825] relative border border-slate-200/30 dark:border-slate-800/80">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 group-hover:blur-[2px] group-hover:brightness-75"
+                  loading="lazy"
+                />
+                
+                {/* Actions Hover Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0F]/90 via-[#0D0D0F]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                  <a 
+                    href={project.github} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300"
+                    aria-label="GitHub Repository"
+                  >
+                    <Github size={18} />
+                  </a>
+                  <a 
+                    href={project.demo} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75"
+                    aria-label="Live Demo Link"
+                  >
+                    <ArrowUpRight size={18} />
+                  </a>
                 </div>
+              </div>
 
-                <div className="flex-1">
-                  <div className="flex justify-between items-start mb-1">
-                    <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white group-hover:text-[#A78BFA] transition-colors">{project.title}</h3>
+              {/* Card Meta Content */}
+              <div className="flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <h3 className="font-display font-extrabold text-xl text-slate-900 dark:text-white group-hover:text-[#A78BFA] transition-colors duration-300">
+                      {project.title}
+                    </h3>
+                    {/* Performance Metric Badge */}
+                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                      <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"></span>
+                      {project.metric}
+                    </span>
                   </div>
-                  <p className="text-[10px] font-semibold text-[#A78BFA] mb-3 tracking-wider uppercase">{project.tag}</p>
 
-                  <p className="text-xs text-slate-650 dark:text-[#9CA3AF] mb-4 leading-relaxed line-clamp-2">
+                  <p className="text-[10px] font-bold text-[#8B5CF6] dark:text-[#A78BFA] mb-3 tracking-wider uppercase">
+                    {project.tag}
+                  </p>
+
+                  <p className="text-xs text-slate-500 dark:text-[#9CA3AF] mb-5 leading-relaxed line-clamp-3">
                     {project.description}
                   </p>
                 </div>
 
-                <div>
-                  {/* Metric Badge */}
-                  <div className="mb-3 inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-[#A78BFA]/10 border border-[#A78BFA]/20 text-[#C4B5FD] text-[10px] font-semibold">
-                    <span>🚀 {project.metric}</span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-200/50 dark:border-slate-800/40">
+                {/* Card Tags / Foot */}
+                <div className="pt-3 border-t border-slate-200/50 dark:border-slate-800/40">
+                  <div className="flex flex-wrap gap-1.5">
                     {project.tags.map(tag => (
-                      <span key={tag} className="text-[10px] font-medium text-slate-700 dark:text-violet-200 bg-slate-200/50 dark:bg-[#13121A] border border-slate-300/50 dark:border-[#A78BFA]/10 px-2 py-0.5 rounded">
+                      <span 
+                        key={tag} 
+                        className="text-[10px] font-semibold text-slate-600 dark:text-violet-200 bg-slate-100 dark:bg-[#1A1825]/90 border border-slate-200/50 dark:border-slate-850 px-2 py-0.5 rounded-md"
+                      >
                         {tag}
                       </span>
                     ))}
                   </div>
                 </div>
-              </motion.div>
-            ))}
+              </div>
+            </motion.div>
+          ))}
         </AnimatePresence>
       </motion.div>
 
+      {/* GitHub Call to Action */}
       <div className="mt-12 flex justify-center">
         <a
           href="https://github.com/MarwaAshraf1812"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center space-x-2 px-6 py-3 border-2 border-[#A78BFA] text-[#A78BFA] hover:bg-[#A78BFA] hover:text-[#0D0D0F] font-bold rounded-xl transition-all shadow-lg shadow-[#A78BFA]/10 hover:shadow-[#A78BFA]/30"
+          className="inline-flex items-center space-x-2 px-6 py-3 border-2 border-[#A78BFA] text-[#A78BFA] hover:bg-[#A78BFA] hover:text-[#0D0D0F] font-bold rounded-xl transition-all shadow-lg shadow-[#A78BFA]/10 hover:shadow-[#A78BFA]/30 cursor-pointer"
         >
           <span>View More Projects on GitHub</span>
           <Github size={18} />

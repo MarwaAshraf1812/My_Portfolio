@@ -81,7 +81,7 @@ export default function Navbar({ isDark, setIsDark, activeSection }) {
             {/* Let's Talk Button */}
             <a
               href="#contact"
-              className="bg-slate-900 text-white dark:bg-white dark:text-[#0D0D0F] hover:bg-slate-800 dark:hover:bg-slate-100 font-semibold px-4.5 py-1.5 rounded-full text-xs transition-all shadow-sm cursor-pointer"
+              className="bg-slate-900 text-white dark:bg-[#A78BFA] dark:text-[#0D0D0F] hover:bg-slate-800 dark:hover:bg-slate-100 font-semibold px-4.5 py-1.5 rounded-full text-xs transition-all shadow-sm cursor-pointer"
             >
               Let's Talk
             </a>

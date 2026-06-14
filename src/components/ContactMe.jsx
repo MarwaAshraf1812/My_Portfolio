@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import { Mail, Send } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { Mail, Send, CheckCircle, ArrowRight } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 const Github = (props) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className} style={{ width: props.size || 24, height: props.size || 24 }}>
@@ -17,99 +17,163 @@ const Linkedin = (props) => (
 )
 
 export default function ContactMe() {
-    const [submitted, setSubmitted] = useState(false)
-      const handleContactSubmit = (e) => {
+  const [submitted, setSubmitted] = useState(false)
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+
+  const handleContactSubmit = (e) => {
     e.preventDefault()
     setSubmitted(true)
+    setFormData({ name: '', email: '', message: '' })
     setTimeout(() => setSubmitted(false), 5000)
   }
 
-  return(
-    <section id="contact" className="py-20 border-t border-slate-100 dark:border-slate-900">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
-            <div className="md:col-span-5 space-y-6">
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl">Let's <span className="text-[#A78BFA]">Connect</span></h2>
-              <p className="text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
-                Have a job opportunity, a project proposal, or just want to chat about Node.js and React architectures? Drop a message here and I'll get back to you shortly.
-              </p>
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value })
+  }
 
-              <div className="space-y-4 pt-4">
-                <a href="mailto:marwaashrafabdullah@gmail.com" className="flex items-center space-x-3 text-slate-650 dark:text-[#9CA3AF] hover:text-[#A78BFA] transition-colors">
-                  <Mail size={18} />
-                  <span>marwaashrafabdullah@gmail.com</span>
-                </a>
-                <div className="flex space-x-4 pt-2">
-                  <a href="https://github.com/MarwaAshraf1812" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A] flex items-center justify-center text-slate-600 dark:text-[#9CA3AF] hover:text-[#A78BFA] transition-all">
-                    <Github size={18} />
-                  </a>
-                  <a href="https://www.linkedin.com/in/marwa-ashraf1/" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A] flex items-center justify-center text-slate-600 dark:text-[#9CA3AF] hover:text-[#A78BFA] transition-all">
-                    <Linkedin size={18} />
-                  </a>
-                </div>
+  return (
+    <section id="contact" className="py-20 border-t border-slate-100 dark:border-slate-900">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Left Column: Direct Call to Action */}
+        <div className="lg:col-span-5 space-y-6">
+          <div>
+            <span className="text-[10px] font-extrabold text-[#A78BFA] uppercase tracking-[0.2em] block mb-2">
+              Get in Touch
+            </span>
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white">
+              Let's <span className="text-[#A78BFA]">Connect.</span>
+            </h2>
+          </div>
+
+          <p className="text-sm sm:text-base text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+            Have an interesting opportunity, a freelance project, or just want to discuss architecture design, API development, or clean code integrations? Drop a message and let's start the conversation.
+          </p>
+
+          {/* Availability Status Badge */}
+          <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Open to freelance & contract roles</span>
+          </div>
+
+          {/* Contact Details Card */}
+          <div className="space-y-4 pt-6 border-t border-slate-150 dark:border-slate-850/60">
+            <a 
+              href="mailto:marwaashrafabdullah@gmail.com" 
+              className="flex items-center space-x-3.5 text-sm font-semibold text-slate-700 dark:text-[#9CA3AF] hover:text-[#A78BFA] transition-colors group"
+            >
+              <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#1A1825]/90 border border-slate-200/50 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[#A78BFA]/10 group-hover:text-[#A78BFA] transition-all">
+                <Mail size={16} />
+              </div>
+              <span>marwaashrafabdullah@gmail.com</span>
+            </a>
+
+            <div className="flex space-x-3 pt-2">
+              <a 
+                href="https://github.com/MarwaAshraf1812" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A]/80 flex items-center justify-center text-slate-500 dark:text-[#9CA3AF] hover:text-[#A78BFA] hover:border-[#A78BFA]/30 hover:bg-[#A78BFA]/5 hover:-translate-y-1 transition-all"
+                aria-label="GitHub Profile"
+              >
+                <Github size={18} />
+              </a>
+              <a 
+                href="https://www.linkedin.com/in/marwa-ashraf1/" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A]/80 flex items-center justify-center text-slate-500 dark:text-[#9CA3AF] hover:text-[#A78BFA] hover:border-[#A78BFA]/30 hover:bg-[#A78BFA]/5 hover:-translate-y-1 transition-all"
+                aria-label="LinkedIn Profile"
+              >
+                <Linkedin size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Premium Form Card */}
+        <div className="lg:col-span-7">
+          <form 
+            onSubmit={handleContactSubmit} 
+            className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-850/80 bg-[#F9FAFB] dark:bg-[#13121A]/70 shadow-sm space-y-6 relative overflow-hidden"
+          >
+            {/* Form decorative background glow */}
+            <div className="absolute -bottom-10 -right-10 w-24 h-24 bg-indigo-500/5 dark:bg-[#8B5CF6]/5 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-500 dark:text-slate-400">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  required
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-250 dark:border-slate-800/80 bg-white dark:bg-[#1A1825]/90 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#A78BFA] focus:ring-[3px] focus:ring-[#A78BFA]/10 hover:border-slate-350 dark:hover:border-slate-700 transition-all text-sm"
+                  placeholder="Marwa Ashraf"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-500 dark:text-slate-400">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  required
+                  value={formData.email}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-250 dark:border-slate-800/80 bg-white dark:bg-[#1A1825]/90 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#A78BFA] focus:ring-[3px] focus:ring-[#A78BFA]/10 hover:border-slate-350 dark:hover:border-slate-700 transition-all text-sm"
+                  placeholder="marwa@example.com"
+                />
               </div>
             </div>
 
-            <div className="md:col-span-7">
-              <form onSubmit={handleContactSubmit} className="p-8 rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-55 dark:bg-[#13121A] space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2 text-slate-700 dark:text-[#9CA3AF]">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1825] focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/50 focus:border-[#A78BFA] transition-all"
-                    placeholder="Marwa Ashraf"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2 text-slate-700 dark:text-[#9CA3AF]">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1825] focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/50 focus:border-[#A78BFA] transition-all"
-                    placeholder="Marwa@example.com"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2 text-slate-700 dark:text-[#9CA3AF]">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    rows="4"
-                    required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1A1825] focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/50 focus:border-[#A78BFA] transition-all resize-none"
-                    placeholder="Write your message here..."
-                  ></textarea>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-3.5 bg-[#A78BFA] hover:bg-[#7C3AED] text-[#0D0D0F] hover:text-white font-semibold rounded-xl transition-all shadow-lg shadow-[#A78BFA]/20 flex items-center justify-center space-x-2 cursor-pointer"
-                >
-                  <span>Send Message</span>
-                  <Send size={16} />
-                </button>
-
-                {submitted && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-center text-sm text-[#A78BFA]"
-                  >
-                    Thank you! Your message has been sent.
-                  </motion.div>
-                )}
-              </form>
+            <div>
+              <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-500 dark:text-slate-400">
+                Message
+              </label>
+              <textarea
+                id="message"
+                rows="4"
+                required
+                value={formData.message}
+                onChange={handleChange}
+                className="w-full px-4 py-3 rounded-xl border border-slate-250 dark:border-slate-800/80 bg-white dark:bg-[#1A1825]/90 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#A78BFA] focus:ring-[3px] focus:ring-[#A78BFA]/10 hover:border-slate-350 dark:hover:border-slate-700 transition-all resize-none text-sm"
+                placeholder="Hi Marwa, I'd love to chat about..."
+              ></textarea>
             </div>
-          </div>
-        </section>
+
+            {/* Submit Button */}
+            <motion.button
+              type="submit"
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.99 }}
+              className="w-full py-3.5 bg-[#A78BFA] hover:bg-[#8B5CF6] text-[#0D0D0F] hover:text-white font-bold rounded-xl transition-all shadow-md hover:shadow-[#A78BFA]/20 flex items-center justify-center space-x-2 cursor-pointer group"
+            >
+              <span>Send Message</span>
+              <Send size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.button>
+
+            {/* Success Feedback Popup */}
+            <AnimatePresence>
+              {submitted && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="flex items-center justify-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm font-semibold"
+                >
+                  <CheckCircle size={16} />
+                  <span>Thank you! Your message has been sent successfully.</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </form>
+        </div>
+      </div>
+    </section>
   )
 }

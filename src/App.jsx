@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Timeline from './components/Timeline'
@@ -75,7 +76,7 @@ function App() {
   }, [isDark])
 
   useEffect(() => {
-    const sections = ['about', 'skills', 'projects', 'timeline']
+    const sections = ['home', 'about', 'skills', 'projects', 'timeline']
     const observerOptions = {
       root: null,
       rootMargin: '-40% 0px -40% 0px',
@@ -101,32 +102,40 @@ function App() {
 
 
   return (
-    <div className="min-h-screen font-sans bg-white dark:bg-[#0D0D0F] text-slate-800 dark:text-[#F5F3FF] transition-colors duration-400">
-      <GradientIconsDefs />
+    <div className="relative min-h-screen font-sans bg-white dark:bg-[#0D0D0F] text-slate-800 dark:text-[#F5F3FF] transition-colors duration-400">
+      {/* Global Background Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none opacity-40 dark:opacity-60 z-0"></div>
 
-      {/* Floating Navbar */}
-      <Navbar isDark={isDark} setIsDark={setIsDark} activeSection={activeSection} />
+      <div className="relative z-10">
+        <GradientIconsDefs />
 
-      {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-6 pt-32 pb-24">
-        {/* 1. Hero Section */}
-        <Hero />
+        {/* Floating Navbar */}
+        <Navbar isDark={isDark} setIsDark={setIsDark} activeSection={activeSection} />
 
-        {/* 2. Skills Section */}
-        <Skills />
+        {/* Main Container */}
+        <main className="max-w-6xl mx-auto px-6 pt-32 pb-24">
+          {/* 1. Hero Section */}
+          <Hero />
 
-        {/* 3. Projects Section */}
-        <Projects />
+          {/* About Section */}
+          <About />
 
-        {/* 4. Timeline Section */}
-        <Timeline />
+          {/* 2. Skills Section */}
+          <Skills />
 
-        {/* 5. Contact Section */}
-        <ContactMe />
-      </main>
+          {/* 3. Projects Section */}
+          <Projects />
 
-      {/* Footer component */}
-      <Footer />
+          {/* 4. Timeline Section */}
+          <Timeline />
+
+          {/* 5. Contact Section */}
+          <ContactMe />
+        </main>
+
+        {/* Footer component */}
+        <Footer />
+      </div>
     </div>
   )
 }
