@@ -97,7 +97,6 @@ export default function Skills() {
         }
       `}</style>
 
-      {/* Header */}
       <div className="mb-12 sm:mb-16 px-4">
         <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-center mb-4 text-slate-900 dark:text-white">
           Technical <span className="text-[#A78BFA]">Toolkit.</span>
@@ -107,11 +106,8 @@ export default function Skills() {
         </p>
       </div>
 
-      {/* Interactive Tabs Container */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start px-4">
-        {/* Left Side: Category Tabs Column (With scroll navigation chevrons on mobile) */}
         <div className="md:col-span-4 relative w-full flex items-center">
-          {/* Mobile Left Chevron Button */}
           {showLeftArrow && (
             <button
               onClick={() => scrollTabs('left')}
@@ -122,7 +118,6 @@ export default function Skills() {
             </button>
           )}
 
-          {/* Mobile Right Chevron Button */}
           {showRightArrow && (
             <button
               onClick={() => scrollTabs('right')}
@@ -133,11 +128,9 @@ export default function Skills() {
             </button>
           )}
 
-          {/* Scroll fade masks for mobile viewports */}
           <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-white dark:from-[#0D0D0F] to-transparent pointer-events-none md:hidden z-10" />
           <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-white dark:from-[#0D0D0F] to-transparent pointer-events-none md:hidden z-10" />
 
-          {/* Horizontally scrollable list */}
           <div
             ref={tabsRef}
             className="flex md:flex-col overflow-x-auto md:overflow-visible gap-2 pb-3 md:pb-0 scrollbar-none border-b md:border-b-0 border-slate-200/50 dark:border-slate-800/60 px-4 md:px-2 w-full"
@@ -174,9 +167,7 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* Right Side: Dynamic Skills Viewer */}
         <div className="md:col-span-8 bg-[#F9FAFB] dark:bg-[#13121A]/80 border border-slate-200 dark:border-slate-850 rounded-2xl p-5 sm:p-8 relative min-h-[250px] shadow-sm flex flex-col justify-between overflow-hidden">
-          {/* Decorative Glow */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 dark:bg-[#8B5CF6]/5 rounded-full blur-3xl pointer-events-none"></div>
 
           <AnimatePresence mode="wait">
@@ -189,7 +180,6 @@ export default function Skills() {
               className="flex-1 flex flex-col justify-between"
             >
               <div>
-                {/* Active Category Header */}
                 <div className="flex items-center space-x-3 sm:space-x-4 mb-4">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#A78BFA]/15 border border-[#A78BFA]/20 flex items-center justify-center flex-shrink-0 shadow-inner">
                     {renderCategoryIcon(skillsCategories[activeTab].icon, '#A78BFA', 20)}
@@ -208,7 +198,6 @@ export default function Skills() {
                   {getCategoryDescription(skillsCategories[activeTab].title)}
                 </p>
 
-                {/* Skills Flex-Wrap Badge Layout */}
                 <div className="flex flex-wrap gap-2.5 sm:gap-3">
                   {skillsCategories[activeTab].skills.map((skill) => (
                     <motion.span
@@ -223,8 +212,7 @@ export default function Skills() {
                 </div>
               </div>
 
-              {/* Bottom Card Note */}
-              <div className="mt-8 pt-4 border-t border-slate-200/50 dark:border-slate-800/40 flex items-center space-x-2 text-[10px] sm:text-xs text-slate-400 dark:text-slate-500">
+              <div className="mt-8 pt-4 border-t border-slate-200/50 dark:border-[#A78BFA]/10 flex items-center space-x-2 text-[10px] sm:text-xs text-slate-400 dark:text-slate-500">
                 <Sparkles size={12} className="text-[#A78BFA] flex-shrink-0" />
                 <span>Core tools and library frameworks used for production deployment.</span>
               </div>
