@@ -18,13 +18,45 @@ const Linkedin = (props) => (
 
 export default function ContactMe() {
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState(null)
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
-    setFormData({ name: '', email: '', message: '' })
-    setTimeout(() => setSubmitted(false), 5000)
+    setSending(true)
+    setError(null)
+    setSubmitted(false)
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/ashrafmarwa987@gmail.com", {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `New Portfolio Message from ${formData.name}`
+        })
+      })
+
+      if (response.ok) {
+        setSubmitted(true)
+        setFormData({ name: '', email: '', message: '' })
+        setTimeout(() => setSubmitted(false), 5000)
+      } else {
+        const errData = await response.json().catch(() => ({}))
+        throw new Error(errData.message || 'Something went wrong. Please try again.')
+      }
+    } catch (err) {
+      console.error('Contact submit error:', err)
+      setError(err.message || 'Failed to send message. Please try again.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const handleChange = (e) => {
@@ -107,6 +139,7 @@ export default function ContactMe() {
                 <input
                   type="text"
                   id="name"
+                  name="name"
                   required
                   value={formData.name}
                   onChange={handleChange}
@@ -122,6 +155,7 @@ export default function ContactMe() {
                 <input
                   type="email"
                   id="email"
+                  name="email"
                   required
                   value={formData.email}
                   onChange={handleChange}
@@ -137,6 +171,7 @@ export default function ContactMe() {
               </label>
               <textarea
                 id="message"
+                name="message"
                 rows="4"
                 required
                 value={formData.message}
@@ -149,15 +184,22 @@ export default function ContactMe() {
             {/* Submit Button */}
             <motion.button
               type="submit"
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
-              className="w-full py-3.5 bg-[#A78BFA] hover:bg-[#8B5CF6] text-[#0D0D0F] hover:text-white font-bold rounded-xl transition-all shadow-md hover:shadow-[#A78BFA]/20 flex items-center justify-center space-x-2 cursor-pointer group"
+              disabled={sending}
+              whileHover={{ scale: sending ? 1 : 1.01 }}
+              whileTap={{ scale: sending ? 1 : 0.99 }}
+              className={`w-full py-3.5 font-bold rounded-xl transition-all shadow-md flex items-center justify-center space-x-2 group ${
+                sending 
+                  ? 'bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed shadow-none' 
+                  : 'bg-[#A78BFA] hover:bg-[#8B5CF6] text-[#0D0D0F] hover:text-white cursor-pointer hover:shadow-[#A78BFA]/20'
+              }`}
             >
-              <span>Send Message</span>
-              <Send size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span>{sending ? 'Sending...' : 'Send Message'}</span>
+              {!sending && (
+                <Send size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              )}
             </motion.button>
 
-            {/* Success Feedback Popup */}
+            {/* Success/Error Feedback Popups */}
             <AnimatePresence>
               {submitted && (
                 <motion.div
@@ -168,6 +210,17 @@ export default function ContactMe() {
                 >
                   <CheckCircle size={16} />
                   <span>Thank you! Your message has been sent successfully.</span>
+                </motion.div>
+              )}
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="flex items-center justify-center gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-sm font-semibold"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                  <span>{error}</span>
                 </motion.div>
               )}
             </AnimatePresence>

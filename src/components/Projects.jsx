@@ -10,10 +10,10 @@ const Github = (props) => (
 )
 
 export default function Projects() {
-  const [projectFilter, setProjectFilter] = useState('All')
+  const [projectFilter, setProjectFilter] = useState('Latest')
 
   const filteredProjects = projectsData.filter(project => {
-    if (projectFilter === 'All') {
+    if (projectFilter === 'Latest') {
       const latestProjects = ['Noor', 'Naqla AI', 'Personal Finance Tracker'];
       return latestProjects.includes(project.title);
     }
@@ -34,7 +34,7 @@ export default function Projects() {
 
       {/* Premium Sliding Filter Tabs */}
       <div className="flex flex-wrap justify-center gap-2 mb-12">
-        {['All', 'AI', 'Full-Stack', 'Backend', 'Frontend'].map(filter => {
+        {['Latest', 'AI', 'Full-Stack', 'Backend', 'Frontend'].map(filter => {
           const isActive = projectFilter === filter
           return (
             <button
@@ -121,7 +121,7 @@ export default function Projects() {
                       {project.title}
                     </h3>
                     {/* Performance Metric Badge */}
-                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center gap-1 whitespace-nowrap flex-shrink-0 ml-2">
                       <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"></span>
                       {project.metric}
                     </span>
