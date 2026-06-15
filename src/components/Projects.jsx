@@ -40,11 +40,10 @@ export default function Projects() {
             <button
               key={filter}
               onClick={() => setProjectFilter(filter)}
-              className={`relative px-5 py-2 rounded-full text-sm font-semibold transition-colors duration-300 cursor-pointer ${
-                isActive 
-                  ? 'text-[#0D0D0F]' 
+              className={`relative px-5 py-2 rounded-full text-sm font-semibold transition-colors duration-300 cursor-pointer ${isActive
+                  ? 'text-[#0D0D0F]'
                   : 'text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F5F3FF]'
-              }`}
+                }`}
             >
               {isActive && (
                 <motion.div
@@ -62,13 +61,12 @@ export default function Projects() {
       {/* Projects Grid */}
       <motion.div
         layout
-        className={`grid gap-6 w-full ${
-          filteredProjects.length === 1
+        className={`grid gap-6 w-full ${filteredProjects.length === 1
             ? 'grid-cols-1 max-w-[380px] mx-auto'
             : filteredProjects.length === 2
               ? 'grid-cols-1 md:grid-cols-2 max-w-[784px] mx-auto'
               : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-        }`}
+          }`}
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, idx) => (
@@ -89,23 +87,23 @@ export default function Projects() {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 group-hover:blur-[2px] group-hover:brightness-75"
                   loading="lazy"
                 />
-                
+
                 {/* Actions Hover Overlay */}
-                <div className="absolute inset-0 bg-[#0D0D0F]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                  <a 
-                    href={project.github} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300"
+                <div className="absolute inset-0 bg-[#0D0D0F]/50 md:bg-gradient-to-t md:from-[#0D0D0F]/90 md:via-[#0D0D0F]/40 md:to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-0 md:translate-y-3 md:group-hover:translate-y-0 transition-transform duration-300"
                     aria-label="GitHub Repository"
                   >
                     <Github size={18} />
                   </a>
-                  <a 
-                    href={project.demo} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75"
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-0 md:translate-y-3 md:group-hover:translate-y-0 transition-transform duration-300 delay-75"
                     aria-label="Live Demo Link"
                   >
                     <ArrowUpRight size={18} />
@@ -140,8 +138,8 @@ export default function Projects() {
                 <div className="pt-3 border-t border-slate-200/50 dark:border-slate-800/40">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.map(tag => (
-                      <span 
-                        key={tag} 
+                      <span
+                        key={tag}
                         className="text-[10px] font-semibold text-slate-600 dark:text-violet-200 bg-slate-100 dark:bg-[#1A1825]/90 border border-slate-200/50 dark:border-slate-850 px-2 py-0.5 rounded-md"
                       >
                         {tag}
