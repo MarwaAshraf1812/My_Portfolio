@@ -129,7 +129,7 @@ export default function ContactMe() {
             className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-850/80 bg-[#F9FAFB] dark:bg-[#13121A]/70 shadow-sm space-y-6 relative overflow-hidden"
           >
             {/* Form decorative background glow */}
-            <div className="absolute -bottom-10 -right-10 w-24 h-24 bg-indigo-500/5 dark:bg-[#8B5CF6]/5 rounded-full blur-2xl pointer-events-none"></div>
+            <div className="absolute -bottom-10 -right-10 w-24 h-24 bg-purple-500/5 dark:bg-[#A78BFA]/5 rounded-full blur-2xl pointer-events-none"></div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
@@ -190,7 +190,7 @@ export default function ContactMe() {
               className={`w-full py-3.5 font-bold rounded-xl transition-all shadow-md flex items-center justify-center space-x-2 group ${
                 sending 
                   ? 'bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed shadow-none' 
-                  : 'bg-[#A78BFA] hover:bg-[#8B5CF6] text-[#0D0D0F] hover:text-white cursor-pointer hover:shadow-[#A78BFA]/20'
+                  : 'bg-[#A78BFA] hover:bg-[#C4B5FD] text-[#0D0D0F] cursor-pointer hover:shadow-[#A78BFA]/20'
               }`}
             >
               <span>{sending ? 'Sending...' : 'Send Message'}</span>

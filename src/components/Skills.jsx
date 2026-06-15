@@ -168,7 +168,7 @@ export default function Skills() {
         </div>
 
         <div className="md:col-span-8 bg-[#F9FAFB] dark:bg-[#13121A]/80 border border-slate-200 dark:border-slate-850 rounded-2xl p-5 sm:p-8 relative min-h-[250px] shadow-sm flex flex-col justify-between overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 dark:bg-[#8B5CF6]/5 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 dark:bg-[#A78BFA]/5 rounded-full blur-3xl pointer-events-none"></div>
 
           <AnimatePresence mode="wait">
             <motion.div

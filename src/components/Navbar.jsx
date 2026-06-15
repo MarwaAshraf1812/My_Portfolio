@@ -33,8 +33,8 @@ export default function Navbar({ isDark, setIsDark, activeSection }) {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className={`w-full max-w-2xl px-6 py-2.5 rounded-full flex items-center justify-between transition-all duration-300 ${scrolled
-              ? 'glass-nav bg-white/80 dark:bg-[#13121A]/85 border border-[#A78BFA]/25 shadow-xl shadow-purple-500/5'
-              : 'bg-white/95 dark:bg-[#13121A] border border-slate-200/50 dark:border-slate-800/80 shadow-md'
+            ? 'glass-nav bg-white/80 dark:bg-[#13121A]/85 border border-[#A78BFA]/25 shadow-xl shadow-purple-500/5'
+            : 'bg-white/95 dark:bg-[#13121A] border border-slate-200/50 dark:border-slate-800/80 shadow-md'
             }`}
         >
           <a
@@ -114,8 +114,8 @@ export default function Navbar({ isDark, setIsDark, activeSection }) {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`text-base font-semibold py-2 px-3 rounded-lg transition-colors flex items-center justify-between ${activeSection === link.href.slice(1)
-                      ? 'bg-[#A78BFA]/10 text-[#A78BFA]'
-                      : 'text-slate-600 dark:text-[#9CA3AF] hover:bg-slate-50 dark:hover:bg-slate-800/30'
+                    ? 'bg-[#A78BFA]/10 text-[#A78BFA]'
+                    : 'text-slate-600 dark:text-[#9CA3AF] hover:bg-slate-50 dark:hover:bg-slate-800/30'
                     }`}
                 >
                   <span>{link.label}</span>

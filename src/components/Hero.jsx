@@ -1,7 +1,7 @@
 import React from 'react'
 import { ArrowRight, Mail, ArrowDown } from 'lucide-react'
 import { motion } from 'framer-motion'
-import logoImg from '../assets/logo.jpeg'
+import logoImg from '../assets/logo.png'
 
 const Github = (props) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className} style={{ width: props.size || 24, height: props.size || 24 }}>
@@ -48,7 +48,7 @@ export default function Hero() {
         transition={{ delay: 0.3, duration: 0.6 }}
         className="font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-tight mt-2 z-10 text-slate-800 dark:text-white"
       >
-        Marwa <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6366F1] to-[#A78BFA] dark:from-[#8B5CF6] dark:to-[#A78BFA]">Ashraf</span>
+        Marwa <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A78BFA] to-[#C4B5FD] dark:from-[#A78BFA] dark:to-[#C4B5FD]">Ashraf</span>
       </motion.h1>
 
       {/* Subtitle/Role */}
@@ -56,7 +56,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4, duration: 0.6 }}
-        className="text-lg sm:text-xl font-semibold font-display text-[#6366F1] dark:text-[#A78BFA] mt-3 z-10"
+        className="text-lg sm:text-xl font-semibold font-display text-[#8B5CF6] dark:text-[#A78BFA] mt-3 z-10"
       >
         — Full-Stack Developer
       </motion.h2>
@@ -81,7 +81,7 @@ export default function Hero() {
       >
         <a
           href="#projects"
-          className="px-6 py-3 bg-[#6366F1] hover:bg-[#4F46E5] dark:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white font-semibold rounded-full transition-all shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/35 flex items-center space-x-2 cursor-pointer transform hover:-translate-y-0.5"
+          className="px-6 py-3 bg-[#8B5CF6] hover:bg-[#7C3AED] dark:bg-[#A78BFA] dark:hover:bg-[#C4B5FD] text-white dark:text-[#0D0D0F] font-semibold rounded-full transition-all shadow-lg shadow-purple-500/10 dark:shadow-[#A78BFA]/10 hover:shadow-purple-500/20 dark:hover:shadow-[#A78BFA]/20 flex items-center space-x-2 cursor-pointer transform hover:-translate-y-0.5"
         >
           <span>View Projects</span>
           <ArrowRight size={16} />
@@ -107,7 +107,7 @@ export default function Hero() {
           target="_blank" 
           rel="noreferrer" 
           aria-label="GitHub"
-          className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A] flex items-center justify-center text-slate-650 dark:text-[#9CA3AF] hover:text-[#6366F1] dark:hover:text-[#A78BFA] hover:border-[#6366F1]/55 dark:hover:border-[#A78BFA]/50 transition-all transform hover:scale-105"
+          className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A] flex items-center justify-center text-slate-650 dark:text-[#9CA3AF] hover:text-[#8B5CF6] dark:hover:text-[#A78BFA] hover:border-[#8B5CF6]/55 dark:hover:border-[#A78BFA]/50 transition-all transform hover:scale-105"
         >
           <Github size={18} />
         </a>
@@ -116,14 +116,14 @@ export default function Hero() {
           target="_blank" 
           rel="noreferrer" 
           aria-label="LinkedIn"
-          className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A] flex items-center justify-center text-slate-650 dark:text-[#9CA3AF] hover:text-[#6366F1] dark:hover:text-[#A78BFA] hover:border-[#6366F1]/55 dark:hover:border-[#A78BFA]/50 transition-all transform hover:scale-105"
+          className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A] flex items-center justify-center text-slate-650 dark:text-[#9CA3AF] hover:text-[#8B5CF6] dark:hover:text-[#A78BFA] hover:border-[#8B5CF6]/55 dark:hover:border-[#A78BFA]/50 transition-all transform hover:scale-105"
         >
           <Linkedin size={18} />
         </a>
         <a 
           href="mailto:marwaashrafabdullah@gmail.com" 
           aria-label="Email"
-          className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A] flex items-center justify-center text-slate-650 dark:text-[#9CA3AF] hover:text-[#6366F1] dark:hover:text-[#A78BFA] hover:border-[#6366F1]/55 dark:hover:border-[#A78BFA]/50 transition-all transform hover:scale-105"
+          className="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#13121A] flex items-center justify-center text-slate-650 dark:text-[#9CA3AF] hover:text-[#8B5CF6] dark:hover:text-[#A78BFA] hover:border-[#8B5CF6]/55 dark:hover:border-[#A78BFA]/50 transition-all transform hover:scale-105"
         >
           <Mail size={18} />
         </a>
@@ -132,7 +132,7 @@ export default function Hero() {
       {/* Interactive Visual Graphic */}
       <div className="relative w-80 h-80 sm:w-96 sm:h-96 mt-16 flex items-center justify-center z-10">
         {/* Glow behind the rings */}
-        <div className="absolute w-56 h-56 bg-indigo-500/10 dark:bg-[#8B5CF6]/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute w-56 h-56 bg-purple-500/10 dark:bg-[#A78BFA]/15 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Outer concentric dashed ring */}
         <motion.div 
@@ -155,12 +155,12 @@ export default function Hero() {
         <motion.div 
           whileHover={{ scale: 1.08 }}
           transition={{ type: "spring", stiffness: 300, damping: 15 }}
-          className="absolute w-[110px] h-[110px] sm:w-[130px] sm:h-[130px] rounded-full bg-[#13121A] border border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden shadow-[0_0_35px_rgba(99,102,241,0.3)] z-10 cursor-pointer"
+          className="absolute w-[110px] h-[110px] sm:w-[130px] sm:h-[130px] rounded-full bg-[#13121A] border border-slate-200 dark:border-slate-800 flex items-center justify-center p-5 shadow-[0_0_35px_rgba(167,139,250,0.35)] z-10 cursor-pointer"
         >
           <img 
             src={logoImg} 
             alt="Marwa Ashraf Logo" 
-            className="w-full h-full object-cover select-none"
+            className="w-full h-full object-contain select-none"
           />
         </motion.div>
 

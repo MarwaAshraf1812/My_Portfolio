@@ -1,6 +1,6 @@
 import React from 'react'
 import { Mail } from 'lucide-react'
-import logoImg from '../assets/logo.jpeg'
+import logoImg from '../assets/logo.png'
 
 const Github = (props) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className} style={{ width: props.size || 18, height: props.size || 18 }}>
@@ -32,8 +32,8 @@ export default function Footer() {
           {/* Col 1: Brand Logo & Short Bio */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 overflow-hidden shadow-inner flex-shrink-0">
-                <img src={logoImg} alt="Marwa Ashraf Logo" className="w-full h-full object-cover" />
+              <div className="h-7 flex items-center flex-shrink-0">
+                <img src={logoImg} alt="Marwa Ashraf Logo" className="h-full w-auto object-contain" />
               </div>
               <span className="font-display font-extrabold text-slate-900 dark:text-white tracking-wider text-base">
                 Marwa <span className="text-[#A78BFA]">Ashraf</span>
