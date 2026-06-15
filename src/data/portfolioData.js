@@ -118,8 +118,8 @@ export const projectsData = [
     description: 'Architected a multi-user financial system. Optimized reporting via MongoDB Aggregation Pipelines.',
     tags: ['MongoDB', 'Angular', 'Node.js', 'Express.js'],
     metric: '324ms / 10k records',
-    github: 'https://github.com/MarwaAshraf1812/finance-tracker-app',
-    demo: 'https://github.com/MarwaAshraf1812/finance-tracker-app'
+    github: 'https://github.com/MarwaAshraf1812/finance-tracker-pro.git',
+    demo: 'https://mohamedwael21.github.io/finance-tracker-pro/#/auth/login'
   },
   {
     title: 'Workshop Management System',
