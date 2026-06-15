@@ -155,7 +155,7 @@ export default function Hero() {
         <motion.div 
           whileHover={{ scale: 1.08 }}
           transition={{ type: "spring", stiffness: 300, damping: 15 }}
-          className="absolute w-[110px] h-[110px] sm:w-[130px] sm:h-[130px] rounded-full bg-[#13121A] border border-slate-200 dark:border-slate-800 flex items-center justify-center p-5 shadow-[0_0_35px_rgba(167,139,250,0.35)] z-10 cursor-pointer"
+          className="absolute w-[110px] h-[110px] sm:w-[130px] sm:h-[130px] rounded-full bg-white dark:bg-[#13121A] border border-slate-200 dark:border-slate-800 flex items-center justify-center p-5 shadow-[0_0_35px_rgba(167,139,250,0.35)] z-10 cursor-pointer"
         >
           <img 
             src={logoImg} 
