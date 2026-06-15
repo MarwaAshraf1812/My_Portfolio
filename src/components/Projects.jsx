@@ -91,12 +91,12 @@ export default function Projects() {
                 />
                 
                 {/* Actions Hover Overlay */}
-                <div className="absolute inset-0 bg-[#0D0D0F]/50 md:bg-gradient-to-t md:from-[#0D0D0F]/90 md:via-[#0D0D0F]/40 md:to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                <div className="absolute inset-0 bg-[#0D0D0F]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
                   <a 
                     href={project.github} 
                     target="_blank" 
                     rel="noreferrer" 
-                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-0 md:translate-y-3 md:group-hover:translate-y-0 transition-transform duration-300"
+                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300"
                     aria-label="GitHub Repository"
                   >
                     <Github size={18} />
@@ -105,7 +105,7 @@ export default function Projects() {
                     href={project.demo} 
                     target="_blank" 
                     rel="noreferrer" 
-                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-0 md:translate-y-3 md:group-hover:translate-y-0 transition-transform duration-300 delay-75"
+                    className="w-11 h-11 rounded-full bg-[#13121A]/90 border border-[#A78BFA]/30 flex items-center justify-center text-[#EDE9FE] hover:bg-[#A78BFA] hover:text-[#0D0D0F] hover:border-transparent transition-all shadow-md transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75"
                     aria-label="Live Demo Link"
                   >
                     <ArrowUpRight size={18} />
