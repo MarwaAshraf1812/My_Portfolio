@@ -134,14 +134,14 @@ export const projectsData = [
   },
   {
     title: 'Noor',
-    tag: 'Frontend · Full-Stack',
+    tag: 'UI/UX · Full-Stack',
     category: ['Full-Stack'],
     image: noorImg,
     description: 'Built a full-stack gamified platform for children to track prayers and Quran memorization.',
     tags: ['React', 'Node.js', 'Figma'],
     metric: 'Gamification platform',
     github: 'https://github.com/MarwaAshraf1812/Noor.git',
-    demo: 'https://github.com/MarwaAshraf1812/Noor.git'
+    demo: 'https://noor-phi-azure.vercel.app/'
   },
   {
     title: 'InnoVest',
