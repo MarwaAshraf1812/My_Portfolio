@@ -6,6 +6,7 @@ import InnoVest from '../assets/Innovest.png'
 import cliImg from '../assets/CLI.png'
 import taskImg from '../assets/taskmanaager.png'
 import IcedIMg from '../assets/Iced.png'
+import bakeryStore from '..//assets/bakeryStore.png'
 
 
 export const skillsCategories = [
@@ -174,17 +175,18 @@ export const projectsData = [
     tags: ['React', 'Material UI', 'Vite', 'Emotion'],
     metric: 'Customization Engine',
     github: 'https://github.com/MarwaAshraf1812/ITI_Projects/tree/main/MUI/D02/IceCoffeeApp',
-    demo: 'https://github.com/MarwaAshraf1812/ITI_Projects/tree/main/MUI/D02/IceCoffeeApp'
+    demo: 'https://marwaashraf1812.github.io/IceCoffeeApp/'
   },
-  {
-    title: 'Harry Potter Task Manager',
-    tag: 'Web App · Solo',
+    {
+    title: 'L\'Épi Doré - Artisanal Bakery',
+    tag: 'Frontend',
     category: ['Frontend'],
-    image: taskImg,
-    description: 'Engineered a dynamic task management dashboard using Angular with an immersive themed UI.',
-    tags: ['Angular', 'TypeScript', 'RxJS', 'HTML/CSS'],
-    metric: 'Interactive UX',
-    github: 'https://github.com/MarwaAshraf1812/ITI_Projects/tree/main/Angular/harryPotter-taskManager',
-    demo: 'https://github.com/MarwaAshraf1812/ITI_Projects/tree/main/Angular/harryPotter-taskManager'
-  }
+    image: bakeryStore,
+    description: 'A premium artisanal bakery storefront featuring dynamic routing, centralized state management with Vuex, and a management dashboard with full CRUD capabilities.',
+    tags: ['Vue 3', 'Vuex', 'Vue Router', 'Tailwind CSS', 'Vite'],
+    metric: 'Centralized State',
+    github: 'https://github.com/MarwaAshraf1812/bakry-store',
+    demo: 'https://marwaashraf1812.github.io/bakry-store/'
+  },
+
 ];
