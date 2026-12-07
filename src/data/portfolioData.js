@@ -172,7 +172,7 @@ export const experience = [
   },
   {
     role: 'React Developer Intern',
-    company: 'DEPI, Ministry of ICT',
+    company: 'Digital Egypt Pioneers (DEPI), Ministry of Communications and IT',
     place: 'Internship, Cairo',
     period: 'Apr 2024 — Oct 2024',
     intro: 'Delivered the InnoVest investment platform to production.',
