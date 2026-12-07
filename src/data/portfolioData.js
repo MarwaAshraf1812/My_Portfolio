@@ -198,8 +198,10 @@ export const education = [
 ]
 
 export const certifications = [
+  { title: 'Computer Network Fundamentals, ITI Mahara-Tech', period: 'Nov 2025', link: 'https://drive.google.com/file/d/1-sZ2HZouKmeWldb4kXjudH0vjEwhl_Xi/view?usp=sharing' },
+  { title: 'Digital Egypt Pioneers Program (DEPI), React Web Developer', period: 'Apr — Oct 2024', link: 'https://drive.google.com/file/d/1TBi3GDI02D7mx9WgmMCJzziSEq7KYAAV/view?usp=sharing' },
+  { title: 'ALX Software Engineering, Back-end', period: 'Aug 2024', link: 'https://drive.google.com/file/d/1ABQnD9j1M9fAgt-M6hmPqMlrlEagvlkR/view?usp=sharing' },
   { title: 'ECPC Qualifications', period: 'Aug 2023', link: 'https://drive.google.com/file/d/1dOrDT60Mekl1hhDp5gr2rPLMYKh-wk-q/view?usp=sharing' },
-  { title: 'Business English Track, Berlitz Egypt (DEPI)', period: '2024', link: null },
 ]
 
 export const services = [
