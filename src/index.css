@@ -1,57 +1,153 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --font-sans: "Inter", sans-serif;
-  --font-display: "Space Grotesk", "Sora", sans-serif;
-  
-  --color-dark-bg: #0D0D0F;
-  --color-surface: #13121A;
-  --color-card: #1A1825;
-  --color-lavender-primary: #A78BFA;
-  --color-lavender-accent: #7C3AED;
-  --color-lavender-soft: #EDE9FE;
-  --color-text-primary: #F5F3FF;
-  --color-text-muted: #9CA3AF;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-paper: #FFFFFF;
+  --color-mist: #F4F0FE;
+  --color-ink: #111014;
+  --color-graphite: #5E5B66;
+  --color-line: #E4E1EA;
+  /* Lavender family: soft fills, a mid tone for lines, a deep tone for small accent text */
+  --color-violet: #6A55C9;
+  --color-lavender: #C8BBF7;
+  --color-lavender-mid: #A897EE;
+  --color-lilac: #DCD2FB;
+  --color-coral: #FF7A59;
+  --color-sun: #FFC94D;
+  --color-pass: #8FE3B8;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Custom global styles & scroll behavior */
 html {
   scroll-behavior: smooth;
+  background: var(--color-paper);
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #FFFFFF;
-  color: #1F2937;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
 }
 
-body.dark {
-  background-color: #0D0D0F;
-  color: #F5F3FF;
+::selection {
+  background: var(--color-violet);
+  color: #fff;
 }
 
-/* Scrollbar customization */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(167, 139, 250, 0.2);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.4);
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Glassmorphism utility */
-.glass-nav {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* Fade-up when a block scrolls into view (the parent gets .is-in) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+  transition-delay: var(--d, 0s);
+}
+.is-in .reveal,
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero letters: each one eases to wherever the cursor pushes it */
+.kinetic-letter {
+  display: inline-block;
+  min-width: 0.5em;
+  transition: transform 0.45s var(--ease-out-expo), color 0.3s;
+  will-change: transform;
+}
+
+.pulse {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Endless ticker */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--speed, 40s) linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Browser tab loading bar, replayed on each tab switch */
+.loadbar {
+  animation: loadbar 0.9s var(--ease-out-expo) forwards;
+}
+@keyframes loadbar {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.swap-in {
+  animation: swap-in 0.5s var(--ease-out-expo);
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .loadbar {
+    width: 100%;
+  }
+}
+
+/* Footer wordmark filled with a drifting lavender gradient */
+.wordmark {
+  background: linear-gradient(100deg, var(--color-ink) 0%, var(--color-ink) 28%, var(--color-violet) 42%, var(--color-lavender) 52%, var(--color-lavender-mid) 62%, var(--color-ink) 80%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 9s ease-in-out infinite alternate;
+}
+@keyframes sheen {
+  to {
+    background-position: 100% 0;
+  }
 }

@@ -1,158 +1,87 @@
-import React from 'react'
-import { motion } from 'framer-motion'
-import { Code2, Cpu, Users } from 'lucide-react'
+import { useInView, useScrollVar } from '../hooks/motion'
+import { certifications, education, leadership } from '../data/portfolioData'
 
-const FigmaIcon = (props) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className} style={{ width: props.size || 20, height: props.size || 20 }}>
-    <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z" />
-    <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z" />
-    <path d="M12 9h3.5a3.5 3.5 0 1 1-3.5 3.5V9z" />
-    <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v3.5A3.5 3.5 0 0 1 8.5 16H8.5A3.5 3.5 0 0 1 5 12.5z" />
-    <path d="M8.5 16H12v2.5a3.5 3.5 0 1 1-7 0v-.5a3.5 3.5 0 0 1 3.5-3.5z" />
-  </svg>
-)
+const statement =
+  "I'm Marwa, a full stack software engineer in Cairo. I build secure web platforms and AI agents end to end, and I care about the tests that prove they work as much as the features themselves."
+
+const highlight = new Set(['Marwa,', 'agents'])
 
 export default function About() {
-  const codeSnippet = `{
-  "name": "Marwa Ashraf",
-  "role": "Full-Stack Developer",
-  "location": "Cairo, Egypt",
-  "skills": ["React.js", "Node.js", "Angular", "Express"],
-  "focus": ["Clean Architecture", "SOLID Principles"],
-  "hobbies": ["UI/UX Design", "Problem Solving"]
-}`
-
-  const pillars = [
-    {
-      icon: <FigmaIcon className="text-[#A78BFA]" size={20} />,
-      title: "Figma to Code",
-      desc: "Translating wireframes and interactive designs into pixel-perfect, modular code."
-    },
-    {
-      icon: <Code2 className="text-[#A78BFA]" size={20} />,
-      title: "Clean Architecture",
-      desc: "Enforcing SOLID principles, clean code, and reusable structures for scalability."
-    },
-    {
-      icon: <Cpu className="text-[#A78BFA]" size={20} />,
-      title: "API Engineering",
-      desc: "Architecting high-performance backend pipelines and RESTful/real-time services."
-    },
-    {
-      icon: <Users className="text-[#A78BFA]" size={20} />,
-      title: "Agile Collaborator",
-      desc: "Delivering production-ready releases seamlessly within cross-functional teams."
-    }
-  ]
+  const textRef = useScrollVar()
+  const [ref, inView] = useInView({ threshold: 0.2 })
+  const words = statement.split(' ')
+  const n = words.length
 
   return (
-    <section id="about" className="py-20 border-t border-slate-100 dark:border-slate-900">
-      <div className="mb-16">
-        <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-center mb-4 text-slate-900 dark:text-white">
-          A Bit <span className="text-[#A78BFA]">About Me.</span>
+    <section id="about" className="scroll-mt-20 bg-paper py-24 sm:py-36" aria-labelledby="about-title">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-12">
+        <h2 id="about-title" className="text-center text-[15px] text-graphite">
+          (About)
         </h2>
-        <p className="text-slate-500 dark:text-[#9CA3AF] text-center max-w-md mx-auto">
-          My background, core software engineering pillars, and developer DNA.
+
+        {/* Each word darkens as the paragraph scrolls through the screen */}
+        <p
+          ref={textRef}
+          className="mx-auto mt-8 max-w-[62rem] text-center font-display text-[clamp(1.9rem,3.8vw,3.4rem)] font-bold leading-[1.1] tracking-[-0.035em] text-ink"
+        >
+          {words.map((w, i) => (
+            <span
+              key={i}
+              className={highlight.has(w) ? 'text-violet' : ''}
+              style={{ opacity: `clamp(0.14, calc((var(--p, 1) * 1.9 - 0.35) * ${n} - ${i}), 1)` }}
+            >
+              {w}{' '}
+            </span>
+          ))}
         </p>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Column: Interactive IDE Mockup */}
-        <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-5 flex justify-center"
-        >
-          <div className="w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F9FAFB] dark:bg-[#13121A] shadow-xl overflow-hidden font-mono text-xs sm:text-sm text-slate-700 dark:text-[#EDE9FE]">
-            {/* Terminal Top Bar */}
-            <div className="flex items-center justify-between px-4 py-3 bg-slate-200/50 dark:bg-[#1A1825] border-b border-slate-200 dark:border-slate-850">
-              <div className="flex space-x-1.5">
-                <span className="w-3 h-3 rounded-full bg-[#EF4444] opacity-80"></span>
-                <span className="w-3 h-3 rounded-full bg-[#F59E0B] opacity-80"></span>
-                <span className="w-3 h-3 rounded-full bg-[#10B981] opacity-80"></span>
-              </div>
-              <span className="text-[10px] text-slate-400 dark:text-slate-500 font-sans font-medium">developer.json</span>
-              <div className="w-10"></div>
-            </div>
-
-            {/* Terminal Code Snippet */}
-            <div className="p-5 overflow-x-auto leading-relaxed">
-              <pre className="text-slate-600 dark:text-[#9CA3AF]">
-                <code className="language-json">
-                  {codeSnippet.split('\n').map((line, idx) => (
-                    <div key={idx} className="flex">
-                      <span className="w-5 select-none text-slate-350 dark:text-slate-600 text-right pr-2">{idx + 1}</span>
-                      <span className="flex-1">
-                        {line.includes('"') ? (
-                          line.split(/(".*?"|[:[\]{}])/).map((part, pIdx) => {
-                            if (part.startsWith('"')) {
-                              // Style JSON strings
-                              const isKey = line.indexOf(part) < line.indexOf(':')
-                              return (
-                                <span 
-                                  key={pIdx} 
-                                  className={isKey ? "text-[#8B5CF6] dark:text-[#A78BFA]" : "text-[#10B981] dark:text-[#34D399]"}
-                                >
-                                  {part}
-                                </span>
-                              )
-                            }
-                            return <span key={pIdx}>{part}</span>
-                          })
-                        ) : (
-                          line
-                        )}
-                      </span>
-                    </div>
-                  ))}
-                </code>
-              </pre>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Right Column: Narrative Story & Core Pillars Grid */}
-        <motion.div 
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-7 space-y-8"
-        >
-          <div className="space-y-4">
-            <h3 className="font-display font-bold text-2xl text-slate-900 dark:text-white">
-              Bridging design fidelity and functional code.
-            </h3>
-            <p className="text-slate-650 dark:text-[#9CA3AF] leading-relaxed text-sm sm:text-base">
-              I am a Full-Stack Software Engineer dedicated to crafting web solutions that perform efficiently under the hood and delight users visually. With extensive training from the Information Technology Institute (ITI) and ALX Backend specialization, I leverage modern tech stacks to deploy responsive, maintainable products.
-            </p>
-          </div>
-
-          {/* Grid of Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {pillars.map((pillar, idx) => (
-              <motion.div 
-                key={idx}
-                whileHover={{ y: -4 }}
-                className="p-4 rounded-xl border border-slate-200/50 dark:border-slate-800/80 bg-[#F9FAFB] dark:bg-[#1A1825]/40 hover:border-[#A78BFA]/30 transition-all duration-300 flex space-x-3.5"
-              >
-                <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#13121A] flex items-center justify-center flex-shrink-0 shadow-inner">
-                  {pillar.icon}
-                </div>
-                <div className="space-y-1">
-                  <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white">
-                    {pillar.title}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-normal">
-                    {pillar.desc}
+        <div ref={ref} className={`mx-auto mt-24 grid max-w-5xl gap-10 border-t border-line pt-12 md:grid-cols-3 ${inView ? 'is-in' : ''}`}>
+          <div className="reveal">
+            <h3 className="font-mono text-[13px] text-graphite">Education</h3>
+            <ul className="mt-5 space-y-4">
+              {education.map((e) => (
+                <li key={e.title}>
+                  <p className="font-semibold leading-snug">{e.title}</p>
+                  <p className="text-[14px] text-graphite">
+                    {e.org}, {e.period}
                   </p>
-                </div>
-              </motion.div>
-            ))}
+                </li>
+              ))}
+            </ul>
           </div>
-        </motion.div>
+          <div className="reveal" style={{ '--d': '0.1s' }}>
+            <h3 className="font-mono text-[13px] text-graphite">Leadership & teaching</h3>
+            <ul className="mt-5 space-y-4">
+              {leadership.map((l) => (
+                <li key={l.org}>
+                  <p className="font-semibold leading-snug">{l.role}</p>
+                  <p className="text-[14px] text-graphite">
+                    {l.org}, {l.period}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="reveal" style={{ '--d': '0.2s' }}>
+            <h3 className="font-mono text-[13px] text-graphite">Certifications</h3>
+            <ul className="mt-5 space-y-4">
+              {certifications.map((c) => (
+                <li key={c.title}>
+                  {c.link ? (
+                    <a href={c.link} target="_blank" rel="noreferrer" className="font-semibold leading-snug underline decoration-lavender-mid underline-offset-4 hover:text-violet">
+                      {c.title}
+                    </a>
+                  ) : (
+                    <p className="font-semibold leading-snug">{c.title}</p>
+                  )}
+                  <p className="text-[14px] text-graphite">{c.period}</p>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-8 font-mono text-[13px] text-graphite">Languages</h3>
+            <p className="mt-3 text-[15px]">Arabic, native. English, professional working proficiency.</p>
+          </div>
+        </div>
       </div>
     </section>
   )

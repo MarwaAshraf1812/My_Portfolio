@@ -1,192 +1,226 @@
+import hubImg from '../assets/FreelancersHub.jpg'
+import foodloopImg from '../assets/FoodLoop.jpg'
 import naqlaImg from '../assets/Naqla.png'
 import financeImg from '../assets/Finance.png'
 import noorImg from '../assets/Noor.png'
-import workshop from '../assets/Workshop.png'
-import InnoVest from '../assets/Innovest.png'
+import workshopImg from '../assets/Workshop.png'
+import innovestImg from '../assets/Innovest.png'
 import cliImg from '../assets/CLI.png'
-import taskImg from '../assets/taskmanaager.png'
-import IcedIMg from '../assets/Iced.png'
-import bakeryStore from '..//assets/bakeryStore.png'
+import icedImg from '../assets/Iced.png'
+import bakeryImg from '../assets/bakeryStore.png'
 
+export const profile = {
+  first: 'Marwa',
+  last: 'Ashraf',
+  role: 'Full Stack Software Engineer',
+  city: 'Cairo, Egypt',
+  email: 'marwaashrafabdullah@gmail.com',
+  phone: '+20 103 263 2025',
+  whatsapp: 'https://wa.me/201032632025',
+  linkedin: 'https://www.linkedin.com/in/marwa-ashraf1/',
+  github: 'https://github.com/MarwaAshraf1812',
+  cv: 'Marwa_Ashraf_Abdullah_CV.pdf',
+}
 
-export const skillsCategories = [
+// Shown as browser tabs in the work section, in this order.
+export const projects = [
   {
-    title: 'Frontend Technologies',
-    icon: 'Layers',
-    gradient: 'url(#frontend-grad)',
-    skills: ['ReactJS', 'Angular', 'Next.js', 'React Redux', 'Context API', 'Material UI', 'Tailwind CSS', 'Bootstrap', 'HTML/CSS', 'ShadCN', 'UI/UX']
+    id: 'hub',
+    title: 'Freelancers Hub',
+    tag: 'Live product at IBDL, 2026',
+    url: 'freelancers-hub.ibdl.net',
+    link: 'https://freelancers-hub.ibdl.net/',
+    image: hubImg,
+    summary: 'Accreditation, paid subscriptions and hiring for freelance trainers, built end to end from the PostgreSQL schema to the Next.js interface.',
+    stack: ['Next.js', 'TypeScript', 'Express', 'PostgreSQL', 'Playwright'],
+    metric: '1,190+',
+    metricLabel: 'automated tests',
+    dot: '#5B2EE8',
   },
   {
-    title: 'Backend Technologies',
-    icon: 'Code',
-    gradient: 'url(#backend-grad)',
-    skills: ['Node.JS', 'Express.js', 'Socket IO', 'RESTful API']
-  },
-  {
-    title: 'AI',
-    icon: 'Brain',
-    gradient: 'url(#ai-grad)',
-    skills: ['RAG', 'fine-tuning', 'Agentic AI and orchestration', 'Langflow', 'OpenPipe']
-  },
-  {
-    title: 'Programming Languages',
-    icon: 'Terminal',
-    gradient: 'url(#prog-grad)',
-    skills: ['JavaScript', 'ES6+', 'TypeScript', 'C++', 'Python']
-  },
-  {
-    title: 'Database Management',
-    icon: 'Database',
-    gradient: 'url(#db-grad)',
-    skills: ['MongoDB', 'PostgreSQL', 'Mysql', 'Prisma', 'Mongoose']
-  },
-  {
-    title: 'DevOps Tools',
-    icon: 'Server',
-    gradient: 'url(#devops-grad)',
-    skills: ['Docker', 'Linux', 'Nginx', 'Github', 'Git']
-  },
-  {
-    title: 'Software Engineering',
-    icon: 'GitBranch',
-    gradient: 'url(#se-grad)',
-    skills: ['OOP', 'Data Structure', 'Algorithms', 'SOLID Principles', 'Design Patterns', 'Unit Testing']
-  }
-];
-
-export const timelineData = [
-  {
-    year: '10/2025 — Present',
-    role: 'Professional Diploma in Web & UI Development',
-    company: 'Information Technology Institute (ITI), Smart Village, Egypt',
-    description: '9-Month Professional Training Program in Web & User Interface Development Track.',
-    type: 'education'
-  },
-  {
-    year: '10/2021 — 07/2025',
-    role: 'Bachelor, Business Information System',
-    company: 'Modern Academy, Cairo, Egypt',
-    description: 'Graduated with an excellent GPA of 3.88.',
-    type: 'education'
-  },
-  {
-    year: '2024',
-    role: 'React Software Developer',
-    company: 'DEPI — Ministry of Communications and IT (Internship)',
-    details: [
-      'Collaborated in an agile team to architect and build "InnoVest", a full-stack platform featuring a dynamic React.js frontend.',
-      'Integrated robust frontend components with backend APIs, optimizing data flow, state management, and platform performance.',
-      'Delivered multiple production-ready web applications using JavaScript, Bootstrap, and clean code principles.'
-    ],
-    type: 'work'
-  },
-  {
-    year: '09/2023 — 07/2024',
-    role: 'Software Engineering, Backend Specialization',
-    company: 'ALX — Holberton Inc, Cairo (Hybrid/Remote), Egypt',
-    description: 'Professional program focused on backend engineering, RESTful APIs, databases, and low-level programming.',
-    type: 'education'
-  },
-  {
-    year: '2023',
-    role: 'Web Designer Trainee',
-    company: 'IT Gate (Internship)',
-    details: [
-      'Developed a fully functional, responsive E-commerce platform applying User-Centered Design principles.',
-      'Built pixel-perfect user interfaces and interactive client-side components using HTML, CSS, and JavaScript.'
-    ],
-    type: 'work'
-  }
-];
-
-export const projectsData = [
-  {
+    id: 'naqla',
     title: 'Naqla AI',
-    tag: 'AI · Team',
-    category: ['AI', 'Full-Stack'],
+    tag: 'AI recruitment, team project, 2026',
+    url: 'naqla-recruiter.vercel.app',
+    link: 'https://naqla-recruiter.vercel.app/',
+    code: 'https://github.com/orgs/RecruitAIApp/repositories',
     image: naqlaImg,
-    description: 'Designed an AI recruitment pipeline with async networks for automated post-screening state transitions.',
-    tags: ['LangGraph.js', 'BullMQ', 'Redis', 'React', 'Node.js'],
-    metric: '5-stage pipeline',
-    github: 'https://github.com/orgs/RecruitAIApp/repositories',
-    demo: 'https://naqla-recruiter.vercel.app/'
+    summary: 'Two LangGraph agents screen candidates through parsing, scoring, ranking and an HR report, with a Redis and BullMQ queue so the UI never waits.',
+    stack: ['LangGraph.js', 'React', 'Node.js', 'Redis', 'BullMQ'],
+    metric: '5',
+    metricLabel: 'pipeline stages',
+    dot: '#FF7A59',
   },
   {
-    title: 'Personal Finance Tracker',
-    tag: 'Full-Stack · Team',
-    category: ['Full-Stack'],
-    image: financeImg,
-    description: 'Architected a multi-user financial system. Optimized reporting via MongoDB Aggregation Pipelines.',
-    tags: ['MongoDB', 'Angular', 'Node.js', 'Express.js'],
-    metric: '324ms / 10k records',
-    github: 'https://github.com/MarwaAshraf1812/finance-tracker-pro.git',
-    demo: 'https://mohamedwael21.github.io/finance-tracker-pro/#/auth/login'
+    id: 'foodloop',
+    title: 'FoodLoop',
+    tag: 'Graduation project, 2026',
+    url: 'web-nine-ivory-36.vercel.app',
+    link: 'https://web-nine-ivory-36.vercel.app/',
+    image: foodloopImg,
+    summary: 'Turns surplus food into sales. Admin portal in Next.js, live SignalR notifications and two Python AI agents for inventory and pricing.',
+    stack: ['Next.js', 'TypeScript', 'SignalR', 'Flask', 'LangGraph'],
+    metric: '2',
+    metricLabel: 'AI agents',
+    dot: '#16A34A',
   },
   {
-    title: 'Workshop Management System',
-    tag: 'Backend',
-    category: ['Backend'],
-    image: workshop,
-    description: 'Engineered a REST API for workshop management, featuring RBAC and real-time Socket.io updates.',
-    tags: ['Express', 'Prisma', 'PostgreSQL', 'Socket.io', 'Docker'],
-    metric: 'Real-time updates',
-    github: 'https://github.com/MarwaAshraf1812/workshop_management_server',
-    demo: 'https://github.com/MarwaAshraf1812/workshop_management_server'
-  },
-  {
-    title: 'Noor',
-    tag: 'UI/UX · Full-Stack',
-    category: ['Full-Stack'],
-    image: noorImg,
-    description: 'Built a full-stack gamified platform for children to track prayers and Quran memorization.',
-    tags: ['React', 'Node.js', 'Figma'],
-    metric: 'Gamification platform',
-    github: 'https://github.com/MarwaAshraf1812/Noor.git',
-    demo: 'https://noor-phi-azure.vercel.app/'
-  },
-  {
+    id: 'innovest',
     title: 'InnoVest',
-    tag: 'Backend',
-    category: [ 'Backend'],
-    image: InnoVest,
-    description: 'Architected a high-performance investment ecosystem built on Clean Architecture and OOP principles.',
-    tags: ['Clean Architecture', 'Socket.IO', 'Jest', 'MongoDB'],
-    metric: '90% test coverage',
-    github: 'https://github.com/Innovest-org/server',
-    demo: 'https://github.com/Innovest-org/server'
+    tag: 'DEPI, led the team, 2024',
+    url: 'innovest-theta.vercel.app',
+    link: 'https://innovest-theta.vercel.app/',
+    code: 'https://github.com/Innovest-org/server',
+    image: innovestImg,
+    summary: 'Investment platform for entrepreneurs, investors and mentors. I led a team of three and wrote the whole Node.js backend with real-time chat.',
+    stack: ['Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Jest'],
+    metric: '90%+',
+    metricLabel: 'test coverage',
+    dot: '#E0A800',
   },
   {
-    title: 'Create Arch CLI',
-    tag: 'DevTools · Solo',
-    category: ['Backend', 'DevTools'],
-    image: cliImg,
-    description: 'Developed a CLI tool to automate and scaffold standardized Express.js backend architectures.',
-    tags: ['Node.js', 'CLI', 'Automation', 'JavaScript'],
-    metric: 'Zero-Config Setup',
-    github: 'https://github.com/MarwaAshraf1812/create-arch-cli',
-    demo: 'https://github.com/MarwaAshraf1812/create-arch-cli'
+    id: 'noor',
+    title: 'Noor',
+    tag: 'Full stack + UI/UX',
+    url: 'noor-phi-azure.vercel.app',
+    link: 'https://noor-phi-azure.vercel.app/',
+    code: 'https://github.com/MarwaAshraf1812/Noor.git',
+    image: noorImg,
+    summary: 'Kids track their Quran memorization and earn streaks, gems and levels. I designed it in Figma and built it end to end.',
+    stack: ['React', 'Node.js', 'Prisma', 'PostgreSQL', 'Figma'],
+    metric: '3',
+    metricLabel: 'reward systems',
+    dot: '#0EA5E9',
   },
   {
-    title: "Milton's Choco Coffee",
-    tag: 'Web App · Solo',
-    category: ['Frontend'],
-    image: IcedIMg,
-    description: 'Developed an interactive customization dashboard using React and MUI with real-time state-driven menus.',
-    tags: ['React', 'Material UI', 'Vite', 'Emotion'],
-    metric: 'Customization Engine',
-    github: 'https://github.com/MarwaAshraf1812/ITI_Projects/tree/main/MUI/D02/IceCoffeeApp',
-    demo: 'https://marwaashraf1812.github.io/IceCoffeeApp/'
+    id: 'finance',
+    title: 'Finance Tracker',
+    tag: 'Multi-user app, team project',
+    url: 'mohamedwael21.github.io/finance-tracker-pro',
+    link: 'https://mohamedwael21.github.io/finance-tracker-pro/#/auth/login',
+    code: 'https://github.com/MarwaAshraf1812/finance-tracker-pro.git',
+    image: financeImg,
+    summary: 'Budgets and reports for many users, with MongoDB aggregation pipelines doing the heavy lifting.',
+    stack: ['Angular', 'Node.js', 'Express', 'MongoDB'],
+    metric: '324 ms',
+    metricLabel: 'report over 10k records',
+    dot: '#14B8A6',
   },
-    {
-    title: 'L\'Épi Doré - Artisanal Bakery',
-    tag: 'Frontend',
-    category: ['Frontend'],
-    image: bakeryStore,
-    description: 'A premium artisanal bakery storefront featuring dynamic routing, centralized state management with Vuex, and a management dashboard with full CRUD capabilities.',
-    tags: ['Vue 3', 'Vuex', 'Vue Router', 'Tailwind CSS', 'Vite'],
-    metric: 'Centralized State',
-    github: 'https://github.com/MarwaAshraf1812/bakry-store',
-    demo: 'https://marwaashraf1812.github.io/bakry-store/'
+  {
+    id: 'workshop',
+    title: 'Workshop Manager',
+    tag: 'REST API',
+    url: 'github.com/MarwaAshraf1812/workshop_management_server',
+    link: 'https://github.com/MarwaAshraf1812/workshop_management_server',
+    image: workshopImg,
+    summary: 'Backend for running workshops: roles and permissions, scheduling and live updates for attendees, packaged with Docker.',
+    stack: ['Express', 'Prisma', 'PostgreSQL', 'Socket.IO', 'Docker'],
+    metric: 'RBAC',
+    metricLabel: 'plus real-time updates',
+    dot: '#64748B',
   },
+]
 
-];
+export const moreProjects = [
+  { title: 'Create Arch CLI', note: 'Scaffolds an Express backend in one command', image: cliImg, link: 'https://github.com/MarwaAshraf1812/create-arch-cli' },
+  { title: "Milton's Choco Coffee", note: 'Drink customizer in React and MUI', image: icedImg, link: 'https://marwaashraf1812.github.io/IceCoffeeApp/' },
+  { title: "L'Épi Doré", note: 'Bakery store and dashboard in Vue 3', image: bakeryImg, link: 'https://marwaashraf1812.github.io/bakry-store/' },
+]
+
+// From the latest CV. Star Union and GDSC live under leadership, not here.
+export const experience = [
+  {
+    role: 'Full Stack Software Engineer',
+    company: 'IBDL Learning Group',
+    place: 'Remote',
+    period: 'Nov 2026 — Present',
+    intro: 'I build and maintain customer-facing products and internal software solutions for the company, owning features from database design to UI.',
+    points: [
+      'Build new products and internal tools end to end with Next.js, Node.js and PostgreSQL.',
+      'Lead full stack code reviews and security assessments before production deploys.',
+      'Work with stakeholders in Agile/Scrum sprints to turn business needs into technical specs.',
+      'Keep quality high with automated tests and GitHub Actions CI/CD.',
+    ],
+  },
+  {
+    role: 'Full Stack Engineer (Contract)',
+    company: 'IBDL Learning Group',
+    place: '2-month contract',
+    period: 'Sep 2026 — Oct 2026',
+    intro: 'Built IBDL Freelancers Hub, the live platform for freelance trainers, end to end.',
+    points: [
+      'Next.js, Express and PostgreSQL in a strict TypeScript monorepo.',
+      'Paymob subscriptions and LinkedIn OAuth 2.0 / OIDC sign-up with CSRF and SSRF protection.',
+      'Trainer accreditation with PDF certificates, QR verification and dynamic OpenGraph images.',
+      'Secure uploads to Cloudflare R2 with magic-bytes checks and atomic transactions.',
+      '1,190+ unit and integration tests and 37 Playwright E2E tests, enforced in CI.',
+      'Lighthouse 96 accessibility, 100 SEO, CLS 0 and 1.3s LCP.',
+    ],
+    link: 'https://freelancers-hub.ibdl.net/',
+  },
+  {
+    role: 'Freelance E-commerce Developer',
+    company: 'Fakhr Al Manazil',
+    place: 'Saudi Arabia, remote',
+    period: 'Jul 2026 — Aug 2026',
+    intro: 'Online store for a Saudi home-appliance retailer.',
+    points: [
+      'Built and customized a Salla store, tailoring the UI and catalog to the business.',
+      'Wrote a Python script with fuzzy matching that pulls product specs and images automatically.',
+    ],
+    link: 'https://fakhralmanazil.com/ar',
+  },
+  {
+    role: 'React Developer Intern',
+    company: 'DEPI, Ministry of ICT',
+    place: 'Internship, Cairo',
+    period: 'Apr 2024 — Oct 2024',
+    intro: 'Delivered the InnoVest investment platform to production.',
+    points: [
+      'Led a 3-developer Agile team.',
+      'Built the entire Node.js/Express backend alone: REST APIs, JWT auth, MongoDB and Socket.IO.',
+      'Built the React admin dashboard with a Context API state layer.',
+      'Reached 90%+ test coverage on core backend modules with Jest.',
+    ],
+    link: 'https://innovest-theta.vercel.app/',
+  },
+]
+
+export const leadership = [
+  { role: 'Head of Web Development & UI/UX Designer', org: 'Star Union', period: '2023 — 2025', note: 'Led a 10-member team and designed its internal platforms.' },
+  { role: 'Frontend Instructor', org: 'GDSC MTI', period: '2023 — 2024', note: 'Taught HTML, CSS and JavaScript to 20 students, from zero to deployed apps.' },
+]
+
+export const education = [
+  { title: 'Professional Diploma, Web & UI Development', org: 'ITI, Smart Village', period: '2025 — 2026' },
+  { title: 'B.Sc. Business Information Systems, GPA 3.88', org: 'Modern Academy, Cairo', period: '2021 — 2025' },
+  { title: 'Software Engineering Program, Backend', org: 'ALX, Holberton', period: '2023 — 2024' },
+]
+
+export const certifications = [
+  { title: 'ECPC Qualifications', period: 'Aug 2023', link: 'https://drive.google.com/file/d/1dOrDT60Mekl1hhDp5gr2rPLMYKh-wk-q/view?usp=sharing' },
+  { title: 'Business English Track, Berlitz Egypt (DEPI)', period: '2024', link: null },
+]
+
+export const services = [
+  {
+    title: 'Web products',
+    line: 'Full platforms people actually use.',
+    items: ['Next.js and React apps', 'Dashboards and admin portals', 'Subscriptions and payments', 'Fast, accessible, SEO-ready pages'],
+  },
+  {
+    title: 'Backend & security',
+    line: 'The part nobody sees, built not to break.',
+    items: ['REST APIs in Node.js and Express', 'OAuth 2.0, JWT and role-based access', 'PostgreSQL and MongoDB design', 'OWASP reviews, tests and CI/CD'],
+  },
+  {
+    title: 'AI agents & automation',
+    line: 'LLM features that do real work.',
+    items: ['LangGraph and LangChain agents', 'RAG over your documents', 'Job queues with Redis and BullMQ', 'Automations with n8n'],
+  },
+]
+
+export const skills = [
+  'Next.js', 'React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'Prisma', 'Redis', 'BullMQ',
+  'LangGraph', 'LangChain', 'RAG', 'OAuth 2.0', 'OWASP', 'Playwright', 'Jest', 'Docker', 'GitHub Actions', 'Tailwind CSS',
+]
