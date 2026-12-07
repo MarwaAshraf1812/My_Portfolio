@@ -54,8 +54,8 @@ export default function Footer() {
 
       {/* Giant wordmark painted with a slowly drifting lavender gradient */}
       <p aria-hidden="true" className="wordmark mt-8 select-none whitespace-nowrap text-center leading-[0.8]">
-        <span className="font-display text-[13vw] font-extrabold uppercase tracking-[-0.06em]">{profile.first}</span>{' '}
-        <span className="pr-[0.08em] font-serif text-[14.5vw] italic tracking-[-0.03em]">{profile.last}</span>
+        <span className="font-display text-[10.4vw] font-extrabold uppercase tracking-[-0.06em]">{profile.first}</span>{' '}
+        <span className="pr-[0.08em] font-serif text-[11.6vw] italic tracking-[-0.03em]">{profile.last}</span>
       </p>
     </footer>
   )

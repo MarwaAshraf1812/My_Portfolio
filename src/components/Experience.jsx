@@ -25,7 +25,7 @@ export default function Experience() {
     <section id="experience" ref={ref} className={`scroll-mt-20 bg-paper pb-24 sm:pb-32 ${inView ? 'is-in' : ''}`} aria-labelledby="experience-title">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-12">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
-          <h2 id="experience-title" className="font-display text-[clamp(3rem,6vw,5.75rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">
+          <h2 id="experience-title" className="font-display text-[clamp(2rem,10vw,3rem)] sm:text-[clamp(3rem,6vw,5.75rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">
             Experience
           </h2>
           <p className="max-w-[24rem] text-[17px] leading-[1.45] text-graphite">Pick a role on the timeline to see what I did there.</p>
@@ -77,13 +77,13 @@ export default function Experience() {
               key={sel}
               id="experience-panel"
               aria-live="polite"
-              className="swap-in rounded-3xl border-[1.5px] border-ink bg-mist p-7 shadow-[10px_10px_0_var(--color-lavender)] sm:p-10"
+              className="swap-in rounded-3xl border-[1.5px] border-ink bg-mist p-5 shadow-[10px_10px_0_var(--color-lavender)] sm:p-10"
             >
               <div className="flex flex-wrap justify-between gap-3">
                 <span className="font-mono text-[13px] text-violet">{cur.period}</span>
                 <span className="rounded-full bg-ink px-3 py-1 text-[13px] text-white">{cur.place}</span>
               </div>
-              <h3 className="mt-4 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-extrabold leading-none tracking-[-0.035em]">{cur.role}</h3>
+              <h3 className="mt-4 font-display text-[clamp(1.6rem,8vw,2rem)] sm:text-[clamp(2rem,3.4vw,2.75rem)] font-extrabold leading-none tracking-[-0.035em]">{cur.role}</h3>
               <p className="mt-2.5 text-[19px] font-semibold text-violet">
                 {cur.link ? (
                   <a href={cur.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:underline">

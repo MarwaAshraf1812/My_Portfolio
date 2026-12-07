@@ -30,7 +30,7 @@ export default function Work() {
     <section id="work" ref={ref} className={`scroll-mt-20 bg-paper py-24 sm:py-32 ${inView ? 'is-in' : ''}`} aria-labelledby="work-title">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-12">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
-          <h2 id="work-title" className="font-display text-[clamp(3rem,6vw,5.75rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">
+          <h2 id="work-title" className="font-display text-[clamp(2.25rem,12vw,3rem)] sm:text-[clamp(3rem,6vw,5.75rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">
             Selected work
           </h2>
           <p className="max-w-[24rem] text-[17px] leading-[1.45] text-graphite">
@@ -109,9 +109,9 @@ export default function Work() {
               ))}
             </div>
 
-            <div key={cur.id} className="swap-in flex min-w-0 flex-[1_1_320px] flex-col gap-4 p-7 sm:p-8">
+            <div key={cur.id} className="swap-in flex min-w-0 flex-[1_1_420px] flex-col gap-4 p-5 sm:p-8">
               <span className="font-mono text-[13px] text-violet">{cur.tag}</span>
-              <h3 className="font-display text-[2.4rem] font-extrabold leading-none tracking-[-0.035em]">{cur.title}</h3>
+              <h3 className="font-display text-[clamp(1.6rem,8vw,2.4rem)] font-extrabold leading-none tracking-[-0.035em]">{cur.title}</h3>
               <p className="text-[17px] leading-[1.5] text-[#3B3842]">{cur.summary}</p>
               <ul className="flex flex-wrap gap-2" aria-label="Built with">
                 {cur.stack.map((k) => (

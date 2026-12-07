@@ -106,13 +106,13 @@ export default function Hero() {
 
         <h1
           onMouseEnter={() => done && rescramble()}
-          className="mt-5 cursor-default select-none font-display text-[clamp(4.6rem,15.5vw,14.75rem)] font-extrabold leading-[0.84] tracking-[-0.045em] text-ink"
+          className="mt-5 cursor-default select-none font-display text-[12vw] sm:text-[min(11vw,9.5rem)] font-extrabold leading-[0.84] tracking-[-0.045em] text-ink"
         >
           <span className="sr-only">
             {profile.first} {profile.last}
           </span>
           {LINES.map((word, row) => (
-            <span key={word} aria-hidden="true" className={`block whitespace-nowrap ${row === 1 ? 'pl-[12vw]' : ''}`}>
+            <span key={word} aria-hidden="true" className={`block whitespace-nowrap ${row === 1 ? 'pl-[6vw] sm:pl-[min(8vw,9rem)]' : ''}`}>
               {word.split('').map((_, j) => {
                 const i = (row === 0 ? 0 : LINES[0].length) + j
                 return (

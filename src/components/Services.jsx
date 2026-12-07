@@ -26,7 +26,7 @@ export default function Services() {
           <article
             key={s.title}
             tabIndex={0}
-            className="group reveal relative flex min-h-[70vh] flex-1 items-center justify-center overflow-hidden outline-none transition-[flex-grow] duration-700 ease-[var(--ease-out-expo)] focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-lavender lg:min-h-0 lg:hover:flex-[1.6] lg:focus:flex-[1.6]"
+            className="group reveal relative flex min-h-[70vh] flex-1 flex-col items-center justify-center gap-10 overflow-hidden py-12 lg:py-0 outline-none transition-[flex-grow] duration-700 ease-[var(--ease-out-expo)] focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-lavender lg:min-h-0 lg:hover:flex-[1.6] lg:focus:flex-[1.6]"
             style={{ '--d': `${i * 0.12}s` }}
           >
             <img
@@ -43,7 +43,7 @@ export default function Services() {
               <p className="mt-3 text-[17px] text-white/85">{s.line}</p>
             </div>
 
-            <ul className="absolute inset-x-8 bottom-8 space-y-0 text-[15px] text-white opacity-100 transition-all duration-700 ease-[var(--ease-out-expo)] lg:translate-y-6 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus:translate-y-0 lg:group-focus:opacity-100">
+            <ul className="relative w-full px-8 lg:absolute lg:inset-x-8 lg:bottom-8 lg:w-auto lg:px-0 space-y-0 text-[15px] text-white opacity-100 transition-all duration-700 ease-[var(--ease-out-expo)] lg:translate-y-6 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus:translate-y-0 lg:group-focus:opacity-100">
               {s.items.map((it) => (
                 <li key={it} className="border-t border-white/30 py-2.5 font-medium">
                   {it}
